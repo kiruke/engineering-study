@@ -1,0 +1,161 @@
+date: "2026-12-29"
+status: "completed"
+initial_total: 845
+initial_max: 1000
+initial_percentage: 84.5
+final_total: 955
+final_percentage: 95.5
+note: "日別完了時点の採点を記録。初回得点と再挑戦・解説後の到達点は別集計。null はヒント利用段階の明示なし。100点でない問題も解説済みで日をまたいで持ち越さない。"
+attempts:
+  -
+    question: 1
+    initial_score: 100
+    initial_answer: "偶数を選択するので2,4"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 2
+    initial_score: 60
+    initial_answer: |-
+      result = prices.sum
+      
+      p result
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 70
+        answer: |-
+          result = prices.kyes.sum
+          
+          p result
+        hints: 2
+      -
+        label: "retry2"
+        score: 70
+        answer: |-
+          result = prices.keys.sum
+          
+          p result
+        hints: null
+      -
+        label: "retry3"
+        score: 100
+        answer: |-
+          result = prices.values.sum
+          
+          p result
+        hints: null
+        note: "解説後"
+    final_score: 100
+  -
+    question: 3
+    initial_score: 95
+    initial_answer: "numbers.map { |n| n *3}"
+    initial_hints: 0
+    retries: []
+    final_score: 95
+  -
+    question: 4
+    initial_score: 100
+    initial_answer: "books　コントローラーのindex Action"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 5
+    initial_score: 60
+    initial_answer: "@books = Book.where(price => 2000)"
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 75
+        answer: "@books = Book.where(price >=2000)"
+        hints: 0
+      -
+        label: "retry2"
+        score: 75
+        answer: "@books = Book.where(price: >= 2000)"
+        hints: 0
+      -
+        label: "retry3"
+        score: 90
+        answer: "Product.where(\"price >= ?\", 2000)"
+        hints: 1
+        note: "比較条件は正しいがモデル名・代入先が異なる。"
+    final_score: 90
+  -
+    question: 6
+    initial_score: 60
+    initial_answer: |-
+      class Book < ApplicationRecord
+        validates :title, length: { is: 100}
+      end
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 50
+        answer: |-
+          class Book < ApplicationRecord
+            validates :title, maximum:  100
+          end
+        hints: 0
+      -
+        label: "retry2"
+        score: 80
+        answer: |-
+          class Book < ApplicationRecord
+            validates :title, length: {maximum: 100}
+          end
+        hints: 0
+      -
+        label: "retry3"
+        score: 100
+        answer: |-
+          class Book < ApplicationRecord
+            validates :title, length: { maximum: 100 }, presence: true
+          end
+        hints: 0
+    final_score: 100
+  -
+    question: 7
+    initial_score: 100
+    initial_answer: |-
+      scores = [45, 80, 65, 90, 30]
+      scores.each do |n|
+        if n >= 60 
+          puts n
+        end
+      end
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 8
+    initial_score: 100
+    initial_answer: "newではまだbookオブジェクトに格納しただけであり、createでdbへ保存される。"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 9
+    initial_score: 100
+    initial_answer: |-
+      def add(x,y)
+         x + y
+      end
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 10
+    initial_score: 70
+    initial_answer: |-
+      a 元のテンプレートを描画する
+      b new_book_path リダイレクトされる。別のURL
+    initial_hints: 1
+    retries: []
+    final_score: 70
