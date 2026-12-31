@@ -1,0 +1,212 @@
+date: "2026-12-31"
+status: "completed"
+initial_total: 830
+initial_max: 1000
+initial_percentage: 83
+final_total: 975
+final_percentage: 97.5
+note: "日別完了時点の採点を記録。初回得点と再挑戦・解説後の到達点は別集計。null はヒント利用段階の明示なし。100点でない問題も解説済みで日をまたいで持ち越さない。"
+attempts:
+  -
+    question: 1
+    initial_score: 90
+    initial_answer: |-
+      2,4,6,8,10
+      1.2.3.4.5
+      配列を処理するメソッド
+    initial_hints: 0
+    retries: []
+    final_score: 90
+  -
+    question: 2
+    initial_score: 80
+    initial_answer: "@books = Book.where(\"price >= ?\", 2000)"
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 100
+        answer: "@books = Book.where(\"price >= ?\", 2000).order(price: :asc)"
+        hints: 1
+    final_score: 100
+  -
+    question: 3
+    initial_score: 100
+    initial_answer: |-
+      app(dev):008> prices.values.select{|n| n >= 100 }.sum
+      => 270
+      app(dev):009>
+    initial_hints: 2
+    retries: []
+    final_score: 100
+  -
+    question: 4
+    initial_score: 50
+    initial_answer: |-
+      errors オブジェクト
+      エラー
+      user.errors.full_messages
+    initial_hints: 1
+    retries:
+      -
+        label: "retry1"
+        score: 50
+        answer: |-
+          user
+          nil class
+        hints: 0
+      -
+        label: "retry2"
+        score: 95
+        answer: |-
+          false
+          user
+          nil
+        hints: null
+        note: "コンソール実験後の最終確認。実アプリには name 属性がなく username で実験。UnknownAttributeError、column_names、User インスタンス、username=nil、検証前 errors=[]、valid?=false、検証後エラー（翻訳欠落表示）、save=false、result.class=FalseClass、user.class=User を確認。"
+    final_score: 95
+  -
+    question: 5
+    initial_score: 60
+    initial_answer: |-
+      if score >= 80
+        result
+      elsif  score >= 60 && score < 80
+        result
+      else  score < 60
+        result
+    initial_hints: 1
+    retries:
+      -
+        label: "retry1"
+        score: 60
+        answer: |-
+          if  score >= 80
+            p a
+          elsif score >= 60 && score < 80
+            p b
+          else score < 60
+            p c
+        hints: 0
+      -
+        label: "retry2"
+        score: 80
+        answer: |-
+          score = 75
+          
+          if score >= 80
+            result = A
+          elsif score >= 60
+            result B
+          else
+            result C
+          end
+          
+          p result
+        hints: null
+        note: "構文テンプレート利用"
+      -
+        label: "retry3"
+        score: 90
+        answer: |-
+          score = 75
+          
+          if score >= 80
+            result = "A"
+          elsif score >= 60
+            result "B"
+          else
+            result "C"
+          end
+          
+          p result
+        hints: null
+        note: "解説後"
+      -
+        label: "retry4"
+        score: 100
+        answer: |-
+          score = 75
+          
+          if score >= 80
+            result = "A"
+          elsif score >= 60
+            result = "B"
+          else
+            result = "C"
+          end
+          
+          p result
+        hints: null
+        note: "解説後"
+    final_score: 100
+  -
+    question: 6
+    initial_score: 100
+    initial_answer: |-
+      new
+      create
+      show
+      10
+      文字列
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 7
+    initial_score: 100
+    initial_answer: |-
+      numbers.each do |n|
+        total += n
+      end
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 8
+    initial_score: 60
+    initial_answer: |-
+      class Review < ApplicationRecord
+        validatets, presence :true, length (minimum 10, maximum 500)
+      end
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 95
+        answer: |-
+          class Review < ApplicationRecord
+            validates :body,  presence: true, length {minimum: 10, maximum: 500}
+          end
+        hints: 0
+      -
+        label: "retry2"
+        score: 100
+        answer: |-
+          class Review < ApplicationRecord
+            validates :body, presence: true, length:  {minimum: 10, maximum: 500}
+          end
+        hints: null
+        note: "解説後"
+    final_score: 100
+  -
+    question: 9
+    initial_score: 100
+    initial_answer: |-
+      def calculate_total(price, num)
+        price * num
+      end
+    initial_hints: 1
+    retries: []
+    final_score: 100
+  -
+    question: 10
+    initial_score: 90
+    initial_answer: |-
+      実行されない
+        <%= f.text_area :body %>
+      @reviewのオブジェクトに保持されており、リダイレクトされないから
+      リダイレクトされないのでリクエストも発生しない
+    initial_hints: 0
+    retries: []
+    final_score: 90
