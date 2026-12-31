@@ -1,0 +1,68 @@
+date: "2026-12-29"
+set_size: 10
+status: "completed"
+note: "会話から復元した問題文の要約・正解・解説。原文の完全な逐語記録ではない。選択肢のない記述・実装形式。"
+questions:
+  -
+    number: 1
+    topic: "Ruby select"
+    prompt_summary: "numbers = [1,2,3,4,5] から even? を用いて偶数を抽出した結果を答える。"
+    correct_summary: "[2,4]。select はブロックの戻り値が真と評価される要素の新配列を返す。"
+    expected_code: "numbers.select { |n| n.even? }"
+  -
+    number: 2
+    topic: "Ruby Hash values / sum"
+    prompt_summary: "prices = {apple:100, banana:150, orange:200} の金額の合計を表示する。"
+    correct_summary: "450。values は値の配列、sum は数値合計。keys はキーの配列。"
+    expected_code: "p prices.values.sum"
+  -
+    number: 3
+    topic: "Ruby map"
+    prompt_summary: "numbers = [1,2,3,4,5] の全要素を3倍した新しい配列を表示する。"
+    correct_summary: "[3,6,9,12,15]。map は要素ごとにブロックの戻り値を集める。"
+    expected_code: "p numbers.map { |n| n * 3 }"
+  -
+    number: 4
+    topic: "Rails routing"
+    prompt_summary: "get '/books', to: 'books#index' に対応するコントローラーとアクション。"
+    correct_summary: "BooksController#index が GET /books を処理する。"
+  -
+    number: 5
+    topic: "ActiveRecord where"
+    prompt_summary: "Book の price が2000以上のレコードを @books に代入する。"
+    correct_summary: "SQLの比較条件とバインド値を使う。該当は Rails入門2500、Docker入門3000。"
+    expected_code: "@books = Book.where(\"price >= ?\", 2000)"
+  -
+    number: 6
+    topic: "Rails validation"
+    prompt_summary: "Book の title を必須かつ最大100文字にする。"
+    correct_summary: "presence: true と length: { maximum: 100 }。is は厳密な文字数。"
+    expected_code: |-
+      class Book < ApplicationRecord
+        validates :title, presence: true, length: { maximum: 100 }
+      end
+  -
+    number: 7
+    topic: "Ruby each / if"
+    prompt_summary: "scores = [45,80,65,90,30] から60以上を each と if で表示する。"
+    correct_summary: "80,65,90 を順に表示。"
+    expected_code: "scores.each { |n| puts n if n >= 60 }"
+  -
+    number: 8
+    topic: "Rails new / create"
+    prompt_summary: "Book.new と Book.create の違いを答える。"
+    correct_summary: "new は未保存のインスタンスを生成。create は生成して保存を試み、成功時DBに記録する。失敗時もモデルを返す。"
+  -
+    number: 9
+    topic: "Ruby method"
+    prompt_summary: "2引数を足す add メソッドを定義する。"
+    correct_summary: "最後の式が戻り値。add(3,5) は8、add(10,20) は30。"
+    expected_code: |-
+      def add(x, y)
+        x + y
+      end
+  -
+    number: 10
+    topic: "Rails render / redirect_to"
+    prompt_summary: "render :new と redirect_to new_book_path の違いを説明する。"
+    correct_summary: "render は現在のリクエストで new テンプレートを描画し new アクションを呼ばない。redirect_to はブラウザへリダイレクト応答を返し、追従すると新しいGETが発生する。"
