@@ -1,0 +1,79 @@
+date: "2026-12-31"
+set_size: 10
+status: "completed"
+note: "会話から復元した問題文の要約・正解・解説。原文の完全な逐語記録ではない。選択肢のない記述・実装形式。"
+questions:
+  -
+    number: 1
+    topic: "Ruby map / original array"
+    prompt_summary: "numbers = [1,2,3,4,5] に map で2倍する処理を行い、result と numbers の表示結果、mapの役割を答える。"
+    correct_summary: "result は [2,4,6,8,10]、numbers は [1,2,3,4,5] のまま。map はブロックの戻り値を新配列に集める。"
+  -
+    number: 2
+    topic: "ActiveRecord where / order"
+    prompt_summary: "Book の price が2000以上で価格昇順の結果を @books に代入する。"
+    correct_summary: "where が絞り込み、order(price: :asc) が価格昇順を指定。"
+    expected_code: "@books = Book.where(\"price >= ?\", 2000).order(price: :asc)"
+  -
+    number: 3
+    topic: "Ruby Hash values / select / sum"
+    prompt_summary: "prices = {apple:120,orange:80,banana:150} から100以上の金額を合計する。"
+    correct_summary: "values => [120,80,150]、select => [120,150]、sum => 270。"
+    expected_code: "prices.values.select { |n| n >= 100 }.sum"
+  -
+    number: 4
+    topic: "Rails validation / object / save"
+    prompt_summary: "name 必須の User に User.new(name: nil) を行い、save の結果、オブジェクトの型、属性・エラー確認を考える。"
+    correct_summary: "save は false (FalseClass)。user は User のまま、name は nil。errors は user.errors.full_messages。new 直後は通常未検証で、valid? や save で検証する。"
+  -
+    number: 5
+    topic: "Ruby if / elsif / else"
+    prompt_summary: "score=75。80以上はA、60以上はB、それ以外Cを result に代入して表示する。"
+    correct_summary: "B。先に80以上を判定するので elsif の上限指定は不要。文字列は引用符で囲い、代入には = を使う。"
+    expected_code: |-
+      score = 75
+      result = if score >= 80
+        "A"
+      elsif score >= 60
+        "B"
+      else
+        "C"
+      end
+      p result
+  -
+    number: 6
+    topic: "Rails routes / params"
+    prompt_summary: "resources :books, only: [:new,:create,:show] の GET /books/new、POST /books、GET /books/10 のアクションとIDの値・型を答える。"
+    correct_summary: "new、create、show。params[:id] は文字列 \"10\"。"
+  -
+    number: 7
+    topic: "Ruby each / accumulation"
+    prompt_summary: "numbers = [10,20,30,40]、total=0 から each で合計し、sum は使わない。"
+    correct_summary: "total は100。each で現在の要素を total に加算する。"
+    expected_code: |-
+      numbers.each do |n|
+        total += n
+      end
+  -
+    number: 8
+    topic: "Rails length / presence validation"
+    prompt_summary: "Review の body を必須、10〜500文字にする。"
+    correct_summary: "presence: true と length: { minimum: 10, maximum: 500 }。"
+    expected_code: |-
+      class Review < ApplicationRecord
+        validates :body, presence: true, length: { minimum: 10, maximum: 500 }
+      end
+  -
+    number: 9
+    topic: "Ruby method / return"
+    prompt_summary: "calculate_total(price,num) を定義して価格×個数を返す。"
+    correct_summary: "calculate_total(100,3)=300、calculate_total(250,4)=1000。最後の式が戻り値。"
+    expected_code: |-
+      def calculate_total(price, num)
+        price * num
+      end
+  -
+    number: 10
+    topic: "Rails render / form / request"
+    prompt_summary: "ReviewsController#create の保存失敗時に render :new, status: :unprocessable_entity。new アクション実行、テンプレート、フォーム入力の保持、新しいHTTPリクエストを答える。"
+    correct_summary: "new アクションは実行されない。reviews/new.html.erb を描画。form_with model: @review が入力済みオブジェクトを使う。新規HTTPリクエストなし。"
