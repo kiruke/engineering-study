@@ -1,0 +1,164 @@
+date: "2026-12-30"
+status: "completed"
+initial_total: 820
+initial_max: 1000
+initial_percentage: 82
+final_total: 930
+final_percentage: 93
+note: "日別完了時点の採点を記録。初回得点と再挑戦・解説後の到達点は別集計。null はヒント利用段階の明示なし。100点でない問題も解説済みで日をまたいで持ち越さない。"
+attempts:
+  -
+    question: 1
+    initial_score: 85
+    initial_answer: |-
+      numbers.select { 
+        |n| n.even?
+      end
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 90
+        answer: |-
+          numbers.select {
+            |n| n.even? }
+          end
+        hints: null
+      -
+        label: "retry2"
+        score: 100
+        answer: |-
+          numbers.select {
+            |n| n.even?
+           }
+        hints: null
+        note: "解説後"
+    final_score: 100
+  -
+    question: 2
+    initial_score: 70
+    initial_answer: "stock.values.sum { |n| n+= }"
+    initial_hints: 2
+    retries:
+      -
+        label: "retry1"
+        score: 95
+        answer: "stock.values.sum"
+        hints: null
+        note: "表示処理がない。"
+    final_score: 95
+  -
+    question: 3
+    initial_score: 100
+    initial_answer: "@products = Product.where(\"price >= 300\")"
+    initial_hints: 1
+    retries: []
+    final_score: 100
+  -
+    question: 4
+    initial_score: 100
+    initial_answer: |-
+      class User < ApplicationRecord
+        validates :name, presence: true, length: {maximum: 30}
+      end
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  -
+    question: 5
+    initial_score: 65
+    initial_answer: |-
+      scores.select {
+       |n| n >=60 
+       n.count
+      }
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 95
+        answer: |-
+          scores.select {
+            |n| n >= 60
+          }.count
+        hints: 0
+        note: "表示処理がない。"
+    final_score: 95
+  -
+    question: 6
+    initial_score: 80
+    initial_answer: |-
+      books
+      showアクション
+      5 整数
+    initial_hints: 0
+    retries: []
+    final_score: 80
+  -
+    question: 7
+    initial_score: 95
+    initial_answer: |-
+      stock[:apple] +=3
+      stock[:orange] -=2
+    initial_hints: 2
+    retries: []
+    final_score: 95
+  -
+    question: 8
+    initial_score: 50
+    initial_answer: |-
+      何も格納されない
+      保存されない
+      result.error
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 50
+        answer: |-
+          errorオブジェクト
+          result.valid?
+        hints: 0
+      -
+        label: "retry2"
+        score: 80
+        answer: |-
+          result = false
+          book.valid?
+        hints: 0
+        note: "エラー取得は book.errors.full_messages。"
+    final_score: 80
+  -
+    question: 9
+    initial_score: 80
+    initial_answer: |-
+      def adult(num)
+        if num >= 18
+           true
+        else 
+           num < 18
+           false
+      end
+    initial_hints: 0
+    retries:
+      -
+        label: "retry1"
+        score: 90
+        answer: |-
+          def adult(num)?
+            if num >= 18
+              true
+            else
+              num < 18
+              false
+            end
+          end
+        hints: 0
+    final_score: 90
+  -
+    question: 10
+    initial_score: 95
+    initial_answer: "入学書は実行されない。テンプレートは newのビュー。フォームに入力した書籍名が保持されるのはアットブックにしているから"
+    initial_hints: null
+    retries: []
+    final_score: 95
