@@ -1,0 +1,71 @@
+date: "2026-12-30"
+set_size: 10
+status: "completed"
+note: "会話から復元した問題文の要約・正解・解説。原文の完全な逐語記録ではない。選択肢のない記述・実装形式。"
+questions:
+  -
+    number: 1
+    topic: "Ruby select"
+    prompt_summary: "numbers = [3,8,12,5,20,7] から偶数を抽出する。"
+    correct_summary: "[8,12,20]。ブロックは { } または do/end で囲む。"
+    expected_code: "numbers.select { |n| n.even? }"
+  -
+    number: 2
+    topic: "Ruby Hash values / sum"
+    prompt_summary: "stock = {pen:12, notebook:8, eraser:5} の在庫合計を表示する。"
+    correct_summary: "25。values.sum はブロックなしで合計できる。"
+    expected_code: "p stock.values.sum"
+  -
+    number: 3
+    topic: "Rails where"
+    prompt_summary: "Product の price が300以上の商品を @products に代入する。"
+    correct_summary: "ノート300、ファイル500。固定値のSQL条件またはプレースホルダーを使う。"
+    expected_code: "@products = Product.where(\"price >= ?\", 300)"
+  -
+    number: 4
+    topic: "Rails validation"
+    prompt_summary: "User の name を必須・最大30文字にする。"
+    correct_summary: "presence と length の maximum を指定する。"
+    expected_code: |-
+      class User < ApplicationRecord
+        validates :name, presence: true, length: { maximum: 30 }
+      end
+  -
+    number: 5
+    topic: "Ruby select / count"
+    prompt_summary: "scores = [45,80,60,35,90] の60以上の件数を表示する。"
+    correct_summary: "3。select の後に配列の count を呼ぶ。count に条件ブロックを直接渡してもよい。"
+    expected_code: "p scores.count { |n| n >= 60 }"
+  -
+    number: 6
+    topic: "Rails resources / params"
+    prompt_summary: "resources :books, only: [:index,:show] で GET /books/5 のコントローラー、アクション、IDの値と型を答える。"
+    correct_summary: "BooksController#show、params[:id] は文字列 \"5\"。"
+  -
+    number: 7
+    topic: "Ruby Hash update"
+    prompt_summary: "stock = {apple:10,orange:5} の apple を3増やし、orange を2減らして表示する。"
+    correct_summary: "{apple:13,orange:3}。+= と -= は更新した値を再代入する。"
+    expected_code: |-
+      stock[:apple] += 3
+      stock[:orange] -= 2
+      p stock
+  -
+    number: 8
+    topic: "Rails save / errors"
+    prompt_summary: "title 必須の Book.new(title: \"\") を save した戻り値、保存有無、エラー取得コードを答える。"
+    correct_summary: "result は false、保存されない。エラーは book.errors.full_messages。"
+  -
+    number: 9
+    topic: "Ruby predicate method"
+    prompt_summary: "18歳以上なら true、それ以外 false の adult?(num) を定義する。"
+    correct_summary: "比較演算子が真偽値を返す。? はメソッド名の末尾に書く。"
+    expected_code: |-
+      def adult?(num)
+        num >= 18
+      end
+  -
+    number: 10
+    topic: "Rails form / render"
+    prompt_summary: "BooksController#create で @book.save が失敗し render :new, status: :unprocessable_entity を実行する場合、new アクションの実行、描画するビュー、入力保持を説明する。"
+    correct_summary: "new アクションは実行されず、books/new.html.erb が描画される。form_with model: @book は入力済みの同じインスタンスを参照する。"
