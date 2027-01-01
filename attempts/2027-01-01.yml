@@ -1,0 +1,105 @@
+date: "2027-01-01"
+status: "completed"
+initial_total: 860
+initial_max: 1000
+initial_percentage: 86
+final_total: 930
+final_percentage: 93
+note: "初回と再挑戦を区別。null は追加ヒント段階の明示なし。第6問は未習熟のまま終了、補助問題は取り下げ・未回答。以降再挑戦は原則1回。"
+attempts:
+  - question: 1
+    initial_score: 100
+    initial_answer: "result = numbers.select{|n| n >= 10}\np result"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  - question: 2
+    initial_score: 100
+    initial_answer: "@books = Book.where( 'price >= ?', 1000 ).order(price: :desc).limit(3)"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  - question: 3
+    initial_score: 100
+    initial_answer: "counts = Hash.new(0)\nfruits.each do |x|\n  counts[x] += 1\nend\ncounts"
+    initial_hints: 3
+    retries: []
+    final_score: 100
+  - question: 4
+    initial_score: 70
+    initial_answer: "validates: title, presence: true, length: { maximun: 100 }\nvalidates: body, presence: true, length: { minimum: 20 }\nvalidates: rating, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to 5}"
+    initial_hints: 3
+    retries:
+      - label: "retry1"
+        score: 100
+        answer: "validates :title, presence: true, length: { maximum: 100 }\nvalidates :body, presence: true, length: { minimum: 20 }\nvalidates :rating, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 5}"
+        hints: 0
+    final_score: 100
+  - question: 5
+    initial_score: 50
+    initial_answer: "def calculate_total(price)\n   if price >= 5000\n     p '送料無料'\n  els price < 5000\n    price + 500\n    p '送料500円'\n end\n    \n\n\n\nend"
+    initial_hints: 3
+    retries:
+      - label: "retry1"
+        score: 90
+        answer: "def calculate_total(price)\n     if price >= 5000     \n     price \n  else price < 5000\n    price + 500\nend\nend"
+        hints: 2
+      - label: "retry2"
+        score: 100
+        answer: "def calculate_total(price)\n  if price >= 5000\n    price\n  else \n    price + 500\n  end\nend"
+        hints: null
+        note: "解説後"
+    final_score: 100
+  - question: 6
+    initial_score: 70
+    initial_answer: "1. レビューのオブジェクトでbodyは空\n2. バリデーションで弾かれるので保存はされない\n3. @review.errors.full_messages"
+    initial_hints: 0
+    retries:
+      - label: "retry1"
+        score: 70
+        answer: "review: bodyが空のレビューオブジェクト\nresult: レビューオブジェクトにエラーオブジェクト\nmessages: エラーメッセージ"
+        hints: null
+        note: "解説後"
+        prompt_summary: "review = Review.new(body: \"\"); result = review.save; messages = review.errors.full_messages の各変数の値・型"
+      - label: "retry2"
+        score: 70
+        answer: "1. false\n2.b \n3. result"
+        hints: null
+        note: "解説後"
+        prompt_summary: "result の値、if result で A/B のどちらが表示されるか、エラー情報の保持先"
+      - label: "retry3"
+        score: 30
+        answer: "エラーオブジェクトが含まれているのはsaveの段階でvalidationが入る段階なのでresultです"
+        hints: null
+        note: "解説後"
+        prompt_summary: "review.errors.full_messages と result.errors.full_messages のどちらが正常でどちらが NoMethodError か、その理由"
+    final_score: 30
+  - question: 7
+    initial_score: 100
+    initial_answer: "result = prices.map {|n| n *2 }\n\n"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  - question: 8
+    initial_score: 100
+    initial_answer: "① index\n② show\n③ create"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  - question: 9
+    initial_score: 70
+    initial_answer: "title = book[:title]\n\nbook[:stock] -= 1\n\ntotal = book[:price] * book[:stock] -= 1"
+    initial_hints: 2
+    retries:
+      - label: "retry1"
+        score: 100
+        answer: "title = book[:title]\nbook[:stock] -= 1\ntotal = book[:price] * book[:stock]"
+        hints: null
+        note: "解説後"
+    final_score: 100
+  - question: 10
+    initial_score: 100
+    initial_answer: "params.require(:review).permit(:title, :body, :rating)"
+    initial_hints: 0
+    retries: []
+    final_score: 100
