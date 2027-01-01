@@ -1,0 +1,55 @@
+date: "2027-01-01"
+set_size: 10
+status: "completed"
+note: "会話から復元した問題文の要約・正解・解説。選択肢なし。"
+questions:
+  - number: 1
+    topic: "Ruby select"
+    prompt_summary: "numbers = [15, 8, 24, 3, 12, 7] から select で10以上を result に代入。"
+    correct_summary: "select は条件を満たす要素を新配列に集める。"
+    expected_code: "result = numbers.select { |n| n >= 10 }"
+  - number: 2
+    topic: "Active Record"
+    prompt_summary: "Book の price が1000以上、価格降順、最大3件を @books に代入。"
+    correct_summary: "where、order、limit。Relation は通常遅延評価。"
+    expected_code: "@books = Book.where('price >= ?', 1000).order(price: :desc).limit(3)"
+  - number: 3
+    topic: "Ruby Hash / each"
+    prompt_summary: "fruits = [\"apple\", \"banana\", \"apple\", \"orange\", \"banana\", \"apple\"] を each で集計し result に格納。tally 禁止。"
+    correct_summary: "Hash.new(0) で未登録キーの既定値を0にする。"
+    expected_code: "result = Hash.new(0)\nfruits.each { |x| result[x] += 1 }"
+  - number: 4
+    topic: "Rails validation"
+    prompt_summary: "Review の title 必須・最大100文字、body 必須・最低20文字、rating は1〜5の整数。"
+    correct_summary: "シンボルとHashのコロン、maximum の綴りに注意。"
+    expected_code: "validates :title, presence: true, length: { maximum: 100 }\nvalidates :body, presence: true, length: { minimum: 20 }\nvalidates :rating, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 5 }"
+  - number: 5
+    topic: "Ruby method / if"
+    prompt_summary: "calculate_total(price) を if で実装。5000円以上は送料無料、それ未満は500円加算した金額を返す。"
+    correct_summary: "最後の式が戻り値。p による出力と区別。else に条件不要。"
+    expected_code: "def calculate_total(price)\n  if price >= 5000\n    price\n  else\n    price + 500\n  end\nend"
+  - number: 6
+    topic: "Rails save / errors"
+    prompt_summary: "body 必須の Review に Review.new(body: \"\") を行い、save の戻り値、DB保存の有無、エラーメッセージの配列取得方法を答える。"
+    correct_summary: "save は真偽値を返し、エラー情報は実行対象の Review に保持される。"
+    expected_code: "false、保存されない、@review.errors.full_messages"
+  - number: 7
+    topic: "Ruby map"
+    prompt_summary: "prices = [100, 200, 300, 400] を map で2倍にして result に代入。"
+    correct_summary: "map はブロックの戻り値を新配列に集める。"
+    expected_code: "result = prices.map { |n| n * 2 }"
+  - number: 8
+    topic: "Rails routes"
+    prompt_summary: "resources :books, only: [:index, :show, :create] における GET /books、GET /books/5、POST /books のアクション名。"
+    correct_summary: "一覧、詳細、新規登録に対応。"
+    expected_code: "index、show、create"
+  - number: 9
+    topic: "Ruby Hash update"
+    prompt_summary: "book = { title: \"Ruby入門\", price: 2500, stock: 3 }。title を取得、stock を1減らし、変更後の stock と price の積を total に代入。"
+    correct_summary: "更新済みの値を使用する。total は5000。"
+    expected_code: "title = book[:title]\nbook[:stock] -= 1\ntotal = book[:price] * book[:stock]"
+  - number: 10
+    topic: "Rails Strong Parameters"
+    prompt_summary: "params の review に title、body、rating、user_id がある。review_params で最初の3属性のみ許可。"
+    correct_summary: "require で親キー、permit で許可属性を指定。"
+    expected_code: "params.require(:review).permit(:title, :body, :rating)"
