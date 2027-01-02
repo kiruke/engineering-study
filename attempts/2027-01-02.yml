@@ -1,0 +1,100 @@
+date: "2027-01-02"
+status: "completed"
+initial_total: 870
+initial_max: 1000
+initial_percentage: 87
+final_total: 955
+final_percentage: 95.5
+note: "初回と再挑戦を区別。null は追加ヒント段階の明示なし。第9問は未習熟のまま終了。第6問は再挑戦時に入力値を変更。"
+attempts:
+  - question: 1
+    initial_score: 100
+    initial_answer: "result = numbers.select {|n| n >= 10}.map {|n| n * 2}"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  - question: 2
+    initial_score: 95
+    initial_answer: "1. Bookクラス\n2. Rails入門\n3. そんなidのブックはないとエラー"
+    initial_hints: 0
+    retries: []
+    final_score: 95
+  - question: 3
+    initial_score: 80
+    initial_answer: "prices.each do |key,value|\n total += value\nend"
+    initial_hints: 3
+    retries:
+      - label: "retry1"
+        score: 100
+        answer: "total = 0\nprices.each do |key, value|\n  total += value\nend"
+        hints: null
+        note: "解説後"
+    final_score: 100
+  - question: 4
+    initial_score: 70
+    initial_answer: "validates :title, presence: true, length: { maximum: 100 }\nvalidates :price, only_integer,  numericality: { greater_than_or_equal_to: 0 }\nvalidates :isbn, uniqueness: true"
+    initial_hints: 3
+    retries:
+      - label: "retry1"
+        score: 85
+        answer: "validates :title, presence: true, length: { maximum: 100 }\nvalidates :price,  numericality: { only_integer,  greater_than_or_equal_to: 0 }\nvalidates :isbn, presence: true, uniqueness: true"
+        hints: null
+        note: "解説後"
+    final_score: 85
+  - question: 5
+    initial_score: 90
+    initial_answer: "def admission_fee(age)\n  if age <= 12\n    500\n　elsif age >= 65\n    700\n    else\n     1000\nend"
+    initial_hints: 0
+    retries:
+      - label: "retry1"
+        score: 95
+        answer: "def admission_fee(age)\n  if age <= 12\n    500\n　elsif age >= 65\n    700\n    else\n     1000\n  end\nend"
+        hints: null
+        note: "解説後"
+    final_score: 95
+  - question: 6
+    initial_score: 75
+    initial_answer: "1. flase\n2.nil \n3.保存されないのでRuby入門\n4. book.errors.full_messages"
+    initial_hints: 0
+    retries:
+      - label: "retry1"
+        score: 100
+        answer: "1. result：false\n2. book.title：nil\n3. DB上のタイトル：Ruby入門\n4. エラーメッセージの取得コード：book.errors.full_messages"
+        hints: null
+        note: "解説後"
+        prompt_summary: "再挑戦では book.update(title: nil) に変更。"
+    final_score: 100
+  - question: 7
+    initial_score: 100
+    initial_answer: "result = scores.select{|n| n >= 60 }.count"
+    initial_hints: 0
+    retries: []
+    final_score: 100
+  - question: 8
+    initial_score: 80
+    initial_answer: "1. books_path\n2. book_path\n3. new_book_path\n4. edit_book_path"
+    initial_hints: 3
+    retries:
+      - label: "retry1"
+        score: 100
+        answer: "1. books_path\n2. book_path(@book)\n3. new_book_path\n4. edit_book_path(@book)"
+        hints: null
+        note: "解説後"
+    final_score: 100
+  - question: 9
+    initial_score: 80
+    initial_answer: "result = 0\nstocks.each do |key, value|\n   if value >= 1\n     result << key\n   end \nend"
+    initial_hints: 3
+    retries:
+      - label: "retry1"
+        score: 80
+        answer: "result = {}\nstocks.each do |key, value|\n  if value >= 1\n    result << key\n  end\nend"
+        hints: null
+        note: "解説後"
+    final_score: 80
+  - question: 10
+    initial_score: 100
+    initial_answer: "1. 実行されない \n2. newのviewテンプレ\n3. @book\n4. 発生しない。"
+    initial_hints: 3
+    retries: []
+    final_score: 100
