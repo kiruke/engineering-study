@@ -1,0 +1,55 @@
+date: "2027-01-02"
+status: "completed"
+set_size: 10
+note: "会話から復元した問題文の要約・正解・解説。選択肢なし。"
+questions:
+  - number: 1
+    topic: "Ruby select/map"
+    prompt_summary: "numbers = [3, 8, 12, 5, 20] から10以上を抽出し2倍にしてresultに格納。"
+    correct_summary: "selectで抽出、mapで変換。"
+    expected_code: "result = numbers.select { |n| n >= 10 }.map { |n| n * 2 }"
+  - number: 2
+    topic: "Rails find"
+    prompt_summary: "Book: id1 Ruby入門 2000円、id2 Rails入門 3000円、id3 SQL入門 2500円。book = Book.find(2); result = book.title。book、result、Book.find(10)の結果。"
+    correct_summary: "Bookインスタンス、タイトル文字列、存在しないIDはRecordNotFound。"
+    expected_code: "Bookインスタンス、Rails入門、ActiveRecord::RecordNotFound"
+  - number: 3
+    topic: "Ruby Hash each"
+    prompt_summary: "prices = { apple: 120, banana: 80, orange: 150 } をeachで合計しtotalへ。sum禁止。"
+    correct_summary: "初期値0。each_valueでも可能。"
+    expected_code: "total = 0\nprices.each { |key, value| total += value }"
+  - number: 4
+    topic: "Rails validation"
+    prompt_summary: "Bookのtitle必須・最大100文字、priceは0以上の整数、isbn必須・一意。"
+    correct_summary: "only_integer: true を numericality のHash内に指定。"
+    expected_code: "validates :title, presence: true, length: { maximum: 100 }\nvalidates :price, numericality: { only_integer: true, greater_than_or_equal_to: 0 }\nvalidates :isbn, presence: true, uniqueness: true"
+  - number: 5
+    topic: "Ruby if"
+    prompt_summary: "admission_fee(age): 12歳以下500円、13〜64歳1000円、65歳以上700円。if/elsif/elseで実装。"
+    correct_summary: "ifとdefのendが必要。全角空白を避ける。"
+    expected_code: "def admission_fee(age)\n  if age <= 12\n    500\n  elsif age >= 65\n    700\n  else\n    1000\n  end\nend"
+  - number: 6
+    topic: "Rails update"
+    prompt_summary: "title必須のBook、id1のtitleはRuby入門。book = Book.find(1); result = book.update(title: \"\")。result、book.title、DBのtitle、エラー取得方法。"
+    correct_summary: "false、メモリ上は空文字、DBは変更なし、errorsはbookに保持。"
+    expected_code: "false、\"\"、Ruby入門、book.errors.full_messages"
+  - number: 7
+    topic: "Ruby count"
+    prompt_summary: "scores = [45, 80, 60, 30, 95, 70] の60以上の件数をcountでresultに格納。"
+    correct_summary: "select.countも正解。countに直接ブロックを渡すと中間配列不要。"
+    expected_code: "result = scores.count { |n| n >= 60 }"
+  - number: 8
+    topic: "Rails URL helper"
+    prompt_summary: "resources :books。id5の@bookを使い一覧・詳細・新規・編集のURLヘルパーを書く。"
+    correct_summary: "詳細と編集には対象レコードを渡す。"
+    expected_code: "books_path\nbook_path(@book)\nnew_book_path\nedit_book_path(@book)"
+  - number: 9
+    topic: "Ruby Hash/Array"
+    prompt_summary: "stocks = { apple: 3, banana: 0, orange: 5 }。eachとifで在庫1以上のキーを配列resultへ。"
+    correct_summary: "初期値は[]。別解 stocks.select { |key, value| value >= 1 }.keys。"
+    expected_code: "result = []\nstocks.each do |key, value|\n  if value >= 1\n    result << key\n  end\nend"
+  - number: 10
+    topic: "Rails render"
+    prompt_summary: "newで@book = Book.new、createで@book = Book.new(book_params)、save成功ならredirect_to books_path、失敗ならrender :new, status: :unprocessable_entity。失敗時のnew実行、テンプレート、入力保持先、新規HTTPリクエストを回答。"
+    correct_summary: "renderは現在のリクエストで描画し、入力済みオブジェクトを保持。"
+    expected_code: "実行されない、newテンプレート、@book、発生しない"
